@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Отклики на мои объявления</h2>
+<form method="get">
+    {{ filter.form.as_p }}
+    <button type="submit">Фильтровать</button>
+</form>
+<hr>
+{% if replies %}
+    {% for reply in replies %}
+        <div style="border:1px solid #ccc; margin:10px; padding:10px;">
+            <p><strong>Объявление:</strong> <a href="{% url 'post_detail' reply.post.pk %}">{{ reply.post.title }}</a></p>
+            <p><strong>Отклик от:</strong> {{ reply.author.username }}</p>
+            <p><strong>Текст:</strong> {{ reply.text }}</p>
+            <p><strong>Статус:</strong> {% if reply.accepted %}✅ Принят{% else %}⏳ Ожидает{% endif %}</p>
+
+            {% if not reply.accepted %}
+                <a href="{% url 'reply_accept' reply.pk %}">✅ Принять</a> |
+            {% endif %}
+            <a href="{% url 'reply_delete' reply.pk %}">🗑 Удалить</a>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>Пока нет откликов на ваши объявления.</p>
+{% endif %}
+
+<a href="{% url 'post_list' %}">Назад к объявлениям</a>
+{% endblock %}

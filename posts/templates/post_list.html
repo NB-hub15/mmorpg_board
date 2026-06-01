@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Все объявления</h2>
+<a href="{% url 'post_create' %}">Создать объявление</a>
+<hr>
+<a href="{% url 'my_replies' %}">Мои отклики</a> |
+{% if posts %}
+    {% for post in posts %}
+        <div>
+            <h3><a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a></h3>
+            <p>Категория: {{ post.get_category_display }}</p>
+            <p>Автор: {{ post.author.username }}</p>
+            <p>Дата: {{ post.created_at|date:"d.m.Y H:i" }}</p>
+            <p>{{ post.content|truncatewords:20 }}</p>
+        </div>
+        <hr>
+    {% endfor %}
+{% else %}
+    <p>Объявлений пока нет.</p>
+{% endif %}
+{% endblock %}
